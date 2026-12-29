@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Link Dictionary</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzEwMTAxMiIgc3Ryb2tlPSIjODg4Ii8+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMCA3aDVMNyAyNUgyem01IDRoNWwtNiAxNEg5em05LTRoNWwtOCAxOGgtNXoiLz48L3N2Zz4="
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <svg style="position: absolute; width: 0; height: 0">
+      <defs>
+        <filter id="goo" x="-15%" y="-40%" width="130%" height="180%">
+          <feTurbulence
+            baseFrequency=".009 .025"
+            numOctaves="2"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="38"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <canvas width="2100" height="1080"></canvas>
+    <nav class="glass">
+      <button class="brand">
+        <b class="mark"><i></i><i></i><i></i></b>Link Dictionary
+      </button>
+      <div class="controls">
+        <button id="explore" aria-label="Explore"></button
+        ><button id="saved" aria-label="Saved"></button
+        ><button
+          id="prefs"
+          aria-label="Settings"
+          aria-expanded="false"
+        ></button>
+      </div>
+      <section id="panel" hidden>
+        <strong>Settings</strong>
+        <div class="line">Appearance<button id="theme"></button></div>
+        <label>Show full links<input type="checkbox" id="full" /></label>
+        <label
+          >Show descriptions<input type="checkbox" id="descriptions"
+        /></label>
+        <label>Show tags<input type="checkbox" id="tags" /></label>
+      </section>
+    </nav>
+    <main>
+      <header>
+        <h1>Link Dictionary</h1>
+        <p id="summary"></p>
+        <div class="search glass">
+          <span id="lens"></span
+          ><input
+            id="query"
+            aria-label="Search links and categories"
+            placeholder="Search links, categories, or domains..."
+            autocomplete="off"
+          /><kbd id="shortcut">/</kbd
+          ><button id="clear" aria-label="Clear search" hidden></button>
+        </div>
+      </header>
+      <button id="back" hidden></button>
+      <div class="top">
+        <h2 id="heading"></h2>
+        <div class="controls" id="views">
+          <button id="tiles" aria-label="Grid view"></button
+          ><button id="lines" aria-label="List view"></button>
+        </div>
+        <select id="section" aria-label="Filter section" hidden></select>
+      </div>
+      <div id="results"></div>
+      <button id="more" hidden>Load more</button>
+    </main>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
